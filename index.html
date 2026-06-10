@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruleta de Vocabulario en Inglés</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="blob blob--1" aria-hidden="true"></div>
+  <div class="blob blob--2" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="header">
+      <p class="eyebrow">Practice your pronunciation</p>
+      <h1 class="title">Ruleta de <span>Vocabulario</span></h1>
+      <p class="subtitle">Gira, escucha y repite la palabra en inglés. La app evalúa tu pronunciación con tu micrófono.</p>
+    </header>
+
+    <section class="board">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="440" height="440" role="img"
+                aria-label="Ruleta con 20 palabras en inglés"></canvas>
+        <button id="spinBtn" class="spin-btn" type="button">SPIN</button>
+      </div>
+
+      <aside class="panel">
+        <div class="word-card" id="wordCard">
+          <span class="word-card__label">Palabra seleccionada</span>
+          <span class="word-card__value" id="selectedWord">—</span>
+          <button id="listenBtn" class="ghost-btn" type="button" disabled>🔊 Escuchar de nuevo</button>
+        </div>
+
+        <div class="speak-zone">
+          <button id="recordBtn" class="record-btn" type="button" disabled>
+            🎤 Pronunciar
+          </button>
+          <p class="hint" id="statusHint">Gira la ruleta para empezar.</p>
+        </div>
+
+        <div class="feedback" id="feedback" data-state="idle">
+          <span id="feedbackText">Esperando tu primer giro…</span>
+        </div>
+
+        <div class="scoreboard">
+          <div class="stat">
+            <span class="stat__value" id="score">0</span>
+            <span class="stat__label">Puntaje</span>
+          </div>
+          <div class="stat stat--ok">
+            <span class="stat__value" id="hits">0</span>
+            <span class="stat__label">Aciertos</span>
+          </div>
+          <div class="stat stat--err">
+            <span class="stat__value" id="errors">0</span>
+            <span class="stat__label">Errores</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <p>Web Speech API · Funciona mejor en Google Chrome o Microsoft Edge · Requiere permiso de micrófono.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
